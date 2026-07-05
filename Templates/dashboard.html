@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MindGuard Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b, #111827);
+    color: #e5e7eb;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.brand p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.card h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.card .value {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.risk-low { color: #4ade80; }
+.risk-medium { color: #fbbf24; }
+.risk-high { color: #fb923c; }
+.risk-critical { color: #ef4444; }
+
+.main {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+}
+
+.section-title {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+}
+
+.graph img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    background: white;
+}
+
+.scroll {
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.chat-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.chat-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge.low { background: rgba(74,222,128,0.18); color: #4ade80; }
+.badge.medium { background: rgba(251,191,36,0.18); color: #fbbf24; }
+.badge.high { background: rgba(251,146,60,0.18); color: #fb923c; }
+.badge.critical { background: rgba(239,68,68,0.18); color: #ef4444; }
+
+.msg-block {
+    white-space: pre-wrap;
+    line-height: 1.45;
+    font-size: 14px;
+}
+
+.alerts {
+    margin-top: 18px;
+}
+
+.alert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alert-list li {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.25);
+}
+
+.muted {
+    color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+    .grid,
+    .main {
+        grid-template-columns: 1fr;
+    }
+    .scroll {
+        max-height: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <div class="brand">
+            <h1>MindGuard Dashboard</h1>
+            <p>Counsellor-ready view for stress, risk, and chat history</p>
+        </div>
+        <a class="back-btn" href="/">← Back to Chat</a>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Current Risk</h3>
+            <p class="value
+                {% if latest_risk.startswith('CRITICAL') %}risk-critical
+                {% elif latest_risk.startswith('HIGH') %}risk-high
+                {% elif latest_risk.startswith('MEDIUM') %}risk-medium
+                {% else %}risk-low{% endif %}
+            ">{{ latest_risk }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Latest Stress</h3>
+            <p class="value">{{ latest_stress }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Stress</h3>
+            <p class="value">{{ avg_stress }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Entries</h3>
+            <p class="value">{{ total_entries }}</p>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="card graph">
+            <h2 class="section-title">Stress Over Time</h2>
+            <img src="{{ url_for('static', filename='stress.png') }}?v={{ cache_bust }}" alt="Stress graph">
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Quick Report</h2>
+            <p><b>Trend:</b> {{ trend }}</p>
+            <p><b>Highest Stress:</b> {{ highest_stress }}</p>
+            <p><b>Risk State:</b> {{ latest_risk }}</p>
+
+            <div class="alerts">
+                <h2 class="section-title">Alerts</h2>
+                {% if alerts %}
+                    <ul class="alert-list">
+                        {% for item in alerts %}
+                            <li>
+                                <b>{{ item.time }}</b><br>
+                                {{ item.message }}<br>
+                                <span class="badge
+                                    {% if item.risk.startswith('CRITICAL') %}critical
+                                    {% elif item.risk.startswith('HIGH') %}high
+                                    {% elif item.risk.startswith('MEDIUM') %}medium
+                                    {% else %}low{% endif %}
+                                ">{{ item.risk }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">No high-risk entries yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+        <h2 class="section-title">Chat History</h2>
+
+        <div class="scroll">
+            {% if chats %}
+                {% for chat in chats %}
+                    <div class="chat-item">
+                        <div class="chat-meta">
+                            <span>{{ chat.time }}</span>
+                            <span class="badge
+                                {% if chat.risk.startswith('CRITICAL') %}critical
+                                {% elif chat.risk.startswith('HIGH') %}high
+                                {% elif chat.risk.startswith('MEDIUM') %}medium
+                                {% else %}low{% endif %}
+                            ">{{ chat.risk }}</span>
+                        </div>
+
+                        <div class="msg-block">
+                            <b>User:</b> {{ chat.message }}<br><br>
+                            <b>Bot:</b> {{ chat.response }}<br><br>
+                            <b>Stress:</b> {{ chat.stress }}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="muted">No chats recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

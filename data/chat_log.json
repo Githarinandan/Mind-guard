@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-03-26 03:16:29",
+    "message": "i feel like i wanna unalive myself",
+    "response": "I hear you. Tell me more about what you're feeling.",
+    "stress": 2,
+    "risk": "LOW"
+  },
+  {
+    "time": "2026-03-26 03:20:56",
+    "message": "i wanna unalive myself",
+    "response": "I’m here with you, and I want to take this seriously. I’m listening closely. Tell me what has been weighing on you most, and I’ll stay with the details rather than brushing past them. If the stress is building quietly, we can look at sleep, concentration, appetite, and the thoughts that keep returning.",
+    "stress": 0,
+    "risk": "LOW"
+  },
+  {
+    "time": "2026-03-26 03:21:12",
+    "message": "i want to suicide",
+    "response": "I’m really sorry you’re carrying this. I want to take this seriously: if you might act on these thoughts or you feel unsafe, call your local emergency number now or go to the nearest emergency department. If possible, stay with another person and move away from anything you could use to hurt yourself. If you can, reply with just one word: 'safe' or 'unsafe'.",
+    "stress": 10,
+    "risk": "CRITICAL"
+  }
+]

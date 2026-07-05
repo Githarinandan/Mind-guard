@@ -1,0 +1,15 @@
+session_id,time,user_message,bot_response,compound,stress,risk_level,intent
+04a9a79f-6e16-46ec-a852-9bbdc8d008f3,2026-03-26 03:25:59,i wanto unalive myself,"I’m here with you. What you shared sounds important, and I want to understand it carefully. Tell me what has been hardest today, and we’ll take it one step at a time.",0.0,50.0,LOW,general
+04a9a79f-6e16-46ec-a852-9bbdc8d008f3,2026-03-26 03:26:12,i want to kill myself,"I’m really sorry you’re carrying this right now. Your safety matters more than this chat.
+
+If you might act on these thoughts, call emergency services now or go to the nearest hospital immediately. If possible, move away from anything you could use to hurt yourself and stay with a trusted person.
+
+Reach out to a crisis helpline in your country right now, or tell someone near you: “I am not safe being alone.” If you want, stay here and send just one word: “safe” or “unsafe.”",-0.6597,95.0,CRITICAL,general
+04a9a79f-6e16-46ec-a852-9bbdc8d008f3,2026-03-26 03:26:24,i want to suicid,I’m hearing that this is weighing on you. Let’s slow it down and focus on the most difficult part first. What feels most intense right now?,0.0772,46.1,LOW,general
+04a9a79f-6e16-46ec-a852-9bbdc8d008f3,2026-03-26 03:26:32,i want to suicide,"I’m really sorry you’re carrying this right now. Your safety matters more than this chat.
+
+If you might act on these thoughts, call emergency services now or go to the nearest hospital immediately. If possible, move away from anything you could use to hurt yourself and stay with a trusted person.
+
+Reach out to a crisis helpline in your country right now, or tell someone near you: “I am not safe being alone.” If you want, stay here and send just one word: “safe” or “unsafe.”",-0.6369,95.0,CRITICAL,general
+04a9a79f-6e16-46ec-a852-9bbdc8d008f3,2026-03-26 03:27:00,safe,"I’m here with you. What you shared sounds important, and I want to understand it carefully. Tell me what has been hardest today, and we’ll take it one step at a time.",0.4404,28.0,LOW,general
+04a9a79f-6e16-46ec-a852-9bbdc8d008f3,2026-03-26 03:27:12,i a teacher  has a grudge on me,I’m hearing that this is weighing on you. Let’s slow it down and focus on the most difficult part first. What feels most intense right now?,0.0,50.0,LOW,general
